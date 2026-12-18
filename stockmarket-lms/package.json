@@ -1,0 +1,28 @@
+{
+  "name": "stockpath-india-lms",
+  "version": "1.0.0",
+  "description": "StockPath India — Indian Stock Market (NSE/BSE) Learning Management System and Virtual INR Practice Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.0"
+  },
+  "keywords": [
+    "stock-market",
+    "indian-equities",
+    "nse",
+    "bse",
+    "lms",
+    "paper-trading",
+    "mysql"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

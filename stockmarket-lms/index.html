@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockPath India — Learn the Indian Stock Market</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Authentication Screen -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-container">
+      <div class="auth-brand-bar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">₹</div>
+          <div>
+            <span class="brand-name">StockPath India</span>
+            <span class="brand-sub">NSE &amp; BSE Learning Guide</span>
+          </div>
+        </div>
+        <button id="auth-theme-btn" class="icon-btn" type="button" title="Switch Light/Dark Theme" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-intro">
+          <h1>Learn Indian stock investing in plain language</h1>
+          <p class="muted">Step-by-step lessons on NSE, BSE, company fundamentals, charts, and ₹1,00,000 virtual practice trading.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button id="tab-signin" class="auth-tab active" type="button" role="tab" aria-selected="true">Sign In</button>
+          <button id="tab-signup" class="auth-tab" type="button" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="signin-form" class="auth-form" novalidate>
+          <div id="signin-error" class="alert-error hidden" role="alert"></div>
+
+          <div class="field">
+            <label for="signin-email">Email address</label>
+            <input id="signin-email" type="email" placeholder="rohan@stockpath.in" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="signin-password">Password</label>
+            <div class="password-wrap">
+              <input id="signin-password" type="password" placeholder="Enter password" autocomplete="current-password" required />
+              <button type="button" class="password-toggle" data-target="signin-password">Show</button>
+            </div>
+          </div>
+
+          <div class="auth-row">
+            <label class="checkbox-label">
+              <input id="signin-remember" type="checkbox" checked />
+              <span>Keep me signed in</span>
+            </label>
+            <button id="switch-to-signup" type="button" class="link-btn">Create new account</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+
+          <div class="auth-divider"><span>or</span></div>
+
+          <button id="demo-login-btn" type="button" class="btn btn-secondary btn-block">
+            Continue with Demo Account (rohan@stockpath.in)
+          </button>
+        </form>
+
+        <!-- Create Account Form -->
+        <form id="signup-form" class="auth-form hidden" novalidate>
+          <div id="signup-error" class="alert-error hidden" role="alert"></div>
+
+          <div class="field">
+            <label for="signup-name">Full Name</label>
+            <input id="signup-name" type="text" placeholder="e.g. Priya Nair" maxlength="40" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="signup-email">Email address</label>
+            <input id="signup-email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="signup-password">Password</label>
+              <div class="password-wrap">
+                <input id="signup-password" type="password" placeholder="Min. 6 chars" autocomplete="new-password" required />
+                <button type="button" class="password-toggle" data-target="signup-password">Show</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="signup-confirm">Confirm Password</label>
+              <div class="password-wrap">
+                <input id="signup-confirm" type="password" placeholder="Repeat password" autocomplete="new-password" required />
+                <button type="button" class="password-toggle" data-target="signup-confirm">Show</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="strength-row">
+            <div class="progress-track">
+              <div id="password-strength-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span id="password-strength-label" class="muted">Enter at least 6 characters</span>
+          </div>
+
+          <div class="field">
+            <label for="signup-level">Your Experience Level</label>
+            <select id="signup-level">
+              <option value="Beginner">Beginner — Starting from scratch</option>
+              <option value="Intermediate">Intermediate — Know basics, learning analysis</option>
+              <option value="Active Investor">Active Investor — Focusing on risk &amp; strategy</option>
+            </select>
+          </div>
+
+          <label class="checkbox-label">
+            <input id="signup-terms" type="checkbox" checked />
+            <span>I understand all trading here uses virtual ₹ for learning only, not SEBI-registered investment advice.</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-block">Create Account &amp; Start</button>
+
+          <div class="text-center">
+            <button id="switch-to-signin" type="button" class="link-btn">Already have an account? Sign in</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main LMS Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <div class="navbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <a href="#overview" class="brand" id="brand-home-link">
+            <div class="brand-mark" aria-hidden="true">₹</div>
+            <div>
+              <span class="brand-name">StockPath India</span>
+              <span class="brand-sub">NSE &amp; BSE Guide</span>
+            </div>
+          </a>
+        </div>
+
+        <nav id="primary-nav" class="top-nav" aria-label="Primary Navigation">
+          <button class="nav-link active" data-view="overview" type="button">Overview</button>
+          <button class="nav-link" data-view="learn" type="button">Learn <span id="nav-lessons-count" class="nav-count">0/16</span></button>
+          <button class="nav-link" data-view="quizzes" type="button">Quizzes <span id="nav-quizzes-count" class="nav-count">0/4</span></button>
+          <button class="nav-link" data-view="practice" type="button">Practice (₹)</button>
+          <button class="nav-link" data-view="dictionary" type="button">Dictionary</button>
+          <button class="nav-link" data-view="certificate" type="button">Certificate</button>
+        </nav>
+
+        <div class="navbar-right">
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="global-search" type="search" placeholder="Search topic or term..." autocomplete="off" />
+            <div id="search-results" class="search-dropdown hidden" role="listbox"></div>
+          </div>
+
+          <button id="theme-toggle" class="icon-btn" type="button" title="Switch Light/Dark Theme" aria-label="Switch theme">
+            <svg id="theme-icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <button id="account-btn" class="account-pill" type="button" title="Account &amp; Data Settings">
+            <span id="account-avatar" class="account-avatar">R</span>
+            <span id="account-name-label" class="account-name-label">Rohan</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer-backdrop" class="drawer-backdrop hidden"></div>
+    <aside id="mobile-drawer" class="mobile-drawer hidden" aria-label="Mobile Navigation">
+      <div class="drawer-header">
+        <strong>Menu</strong>
+        <button id="close-drawer-btn" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="drawer-links">
+        <button class="nav-link" data-view="overview" type="button">Overview</button>
+        <button class="nav-link" data-view="learn" type="button">Learn Modules</button>
+        <button class="nav-link" data-view="quizzes" type="button">Quizzes</button>
+        <button class="nav-link" data-view="practice" type="button">Practice Trading (₹)</button>
+        <button class="nav-link" data-view="dictionary" type="button">Dictionary</button>
+        <button class="nav-link" data-view="certificate" type="button">Certificate</button>
+      </div>
+    </aside>
+
+    <main id="main-content" class="container main-content">
+      <!-- Views rendered dynamically -->
+    </main>
+
+    <footer class="site-footer no-print">
+      <span>StockPath India &mdash; Educational platform for Indian equities (NSE/BSE). Virtual trading uses simulated ₹ prices only.</span>
+    </footer>
+  </div>
+
+  <!-- Account & Data Modal -->
+  <div id="account-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="account-modal-title">Account &amp; Saved Data</h2>
+        <button id="close-account-modal" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="account-summary">
+          <div><strong id="modal-account-name">Learner</strong></div>
+          <div id="modal-account-email" class="muted">email@example.com</div>
+          <div id="modal-account-level" class="tag tag-neutral">Beginner</div>
+        </div>
+
+        <div class="field">
+          <label for="learner-name-input">Display Name (shown on Certificate)</label>
+          <input id="learner-name-input" type="text" maxlength="40" placeholder="Your full name" />
+        </div>
+
+        <div class="modal-actions">
+          <button id="export-data-btn" class="btn btn-secondary" type="button">Download Progress Backup (JSON)</button>
+          <label class="btn btn-secondary file-btn">
+            Restore Backup (JSON)
+            <input id="import-data-input" type="file" accept="application/json" hidden />
+          </label>
+          <button id="reset-progress-btn" class="btn btn-danger" type="button">Reset Lessons &amp; Virtual Cash</button>
+          <button id="logout-btn" class="btn btn-primary" type="button">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script defer src="data/curriculum.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/widgets.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

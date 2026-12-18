@@ -1,0 +1,86 @@
+-- =========================================================
+-- StockPath India LMS — MySQL 8.0 Schema & Initial Setup
+-- =========================================================
+
+CREATE DATABASE IF NOT EXISTS stockpath_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE stockpath_db;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name VARCHAR(80) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  experience_level VARCHAR(40) NOT NULL DEFAULT 'Beginner',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_users_email (email)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS user_state (
+  user_id BIGINT UNSIGNED NOT NULL,
+  learner_name VARCHAR(80) NOT NULL,
+  active_lesson_id VARCHAR(32) NOT NULL DEFAULT 'm1-l1',
+  starting_cash DECIMAL(14, 2) NOT NULL DEFAULT 100000.00,
+  virtual_cash DECIMAL(14, 2) NOT NULL DEFAULT 100000.00,
+  market_json JSON NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id),
+  CONSTRAINT fk_user_state_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS lesson_completions (
+  user_id BIGINT UNSIGNED NOT NULL,
+  lesson_id VARCHAR(32) NOT NULL,
+  completed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, lesson_id),
+  CONSTRAINT fk_lessons_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS quiz_results (
+  user_id BIGINT UNSIGNED NOT NULL,
+  quiz_id VARCHAR(32) NOT NULL,
+  score INT NOT NULL,
+  total INT NOT NULL,
+  pct INT NOT NULL,
+  passed TINYINT(1) NOT NULL DEFAULT 0,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, quiz_id),
+  CONSTRAINT fk_quizzes_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS lesson_notes (
+  user_id BIGINT UNSIGNED NOT NULL,
+  lesson_id VARCHAR(32) NOT NULL,
+  note_text TEXT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, lesson_id),
+  CONSTRAINT fk_notes_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS paper_holdings (
+  user_id BIGINT UNSIGNED NOT NULL,
+  symbol VARCHAR(24) NOT NULL,
+  shares INT NOT NULL,
+  avg_cost DECIMAL(12, 2) NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, symbol),
+  CONSTRAINT fk_holdings_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS paper_trades (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id BIGINT UNSIGNED NOT NULL,
+  side ENUM('BUY', 'SELL') NOT NULL,
+  symbol VARCHAR(24) NOT NULL,
+  shares INT NOT NULL,
+  price DECIMAL(12, 2) NOT NULL,
+  total DECIMAL(14, 2) NOT NULL,
+  executed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_trades_user_time (user_id, executed_at DESC),
+  CONSTRAINT fk_trades_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
